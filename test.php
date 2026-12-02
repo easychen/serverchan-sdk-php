@@ -23,8 +23,9 @@ foreach ($cases as [$key, $want]) {
 
 foreach (['scx-abc-x', 'scx-0-x', 'scx-1-', 'sctp-bad'] as $bad) {
     try {
-        $url = resolveUrl($bad);
-        echo "FAIL 非法 Key 应报错: $bad => $url\n";
+        // 不打印解析结果：真实 Key 的 URL 里含 SendKey，等同推送凭证。
+        resolveUrl($bad);
+        echo "FAIL 非法 Key 应报错: $bad\n";
         $failed++;
     } catch (InvalidArgumentException $e) {
         echo "PASS 非法 Key 报错: $bad\n";
